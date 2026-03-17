@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandra Shekhar Pavuluri | Data Engineer</title>
+  <meta name="description" content="Portfolio of Chandra Shekhar Pavuluri — Data Engineer & Graduate Data Science Student at ASU. Seeking Summer 2026 internships." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a class="nav-logo" href="#hero">CSP</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="assets/Chandra Shekhar Pavuluri.pdf" class="btn btn-outline btn-sm" target="_blank">Resume</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <canvas id="particleCanvas"></canvas>
+    <div class="hero-content fade-in-up">
+      <p class="hero-intro">Hi, I'm</p>
+      <h1 class="hero-name">Chandra Shekhar<br /><span class="accent">Pavuluri</span></h1>
+      <h2 class="hero-tagline">Data Engineer &amp; Graduate Data Science Student at ASU</h2>
+      <p class="hero-subtitle">
+        Seeking <span class="accent">Summer 2026 Internships</span> &nbsp;|&nbsp; Open to Co-op Immediately
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a <strong>Data Engineer</strong> with <strong>5 years of industry experience</strong> building scalable
+            data pipelines, ETL workflows, and analytics platforms — now pursuing my
+            <strong>MS in Data Science at Arizona State University</strong> (GPA: 4.0).
+          </p>
+          <p>
+            My background spans cloud data engineering on <strong>Azure</strong> (Data Factory, Data Lake,
+            Azure SQL), big data processing with <strong>Apache Spark &amp; Databricks</strong>, and
+            business intelligence using <strong>Power BI &amp; Tableau</strong>. I've led production-grade
+            pipelines at Accenture and Exusia serving millions of rows, and am currently
+            interning at <strong>Energy Innovations</strong> through FDM Group at ASU.
+          </p>
+          <p>
+            When I'm not wrangling data, I explore ML research — I have a published paper on
+            <strong>News Background Linking</strong> using NLP similarity metrics (Springer AISC, Vol. 1276).
+          </p>
+          <a href="assets/Chandra Shekhar Pavuluri.pdf" class="btn btn-primary" target="_blank">Download Resume</a>
+        </div>
+        <div class="about-badges reveal">
+          <div class="badge-group">
+            <h3>Education</h3>
+            <div class="badge badge-accent">
+              <span class="badge-icon">🎓</span>
+              <div>
+                <strong>MS Data Science — ASU</strong>
+                <span>GPA: 4.0 / 4.0</span>
+              </div>
+            </div>
+            <div class="badge badge-secondary">
+              <span class="badge-icon">🎓</span>
+              <div>
+                <strong>BTech CSE — IIIT Kalyani</strong>
+                <span>GPA: 3.4 / 4.0</span>
+              </div>
+            </div>
+          </div>
+          <div class="badge-group">
+            <h3>Status</h3>
+            <div class="badge badge-green">
+              <span class="badge-icon">✅</span>
+              <div>
+                <strong>Work Authorization</strong>
+                <span>Authorized: US &amp; India</span>
+              </div>
+            </div>
+            <div class="badge badge-green">
+              <span class="badge-icon">📍</span>
+              <div>
+                <strong>Location</strong>
+                <span>Tempe, AZ — Open to Relocation</span>
+              </div>
+            </div>
+            <div class="badge badge-accent">
+              <span class="badge-icon">🔍</span>
+              <div>
+                <strong>Seeking</strong>
+                <span>Summer 2026 Internship / Co-op</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal">Skills &amp; Technologies</h2>
+      <div class="skills-grid">
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title"><span class="cat-icon">💻</span> Languages</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">PySpark</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">T-SQL</span>
+            <span class="skill-tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title"><span class="cat-icon">⚡</span> Big Data</h3>
+          <div class="skill-tags">
+            <span class="skill-tag skill-tag--highlight">Apache Spark</span>
+            <span class="skill-tag skill-tag--highlight">Databricks</span>
+            <span class="skill-tag">Delta Lake</span>
+            <span class="skill-tag">PySpark</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title"><span class="cat-icon">☁️</span> Cloud — Azure</h3>
+          <div class="skill-tags">
+            <span class="skill-tag skill-tag--azure">Azure Data Factory</span>
+            <span class="skill-tag skill-tag--azure">Azure SQL</span>
+            <span class="skill-tag skill-tag--azure">Data Lake Gen2</span>
+            <span class="skill-tag skill-tag--azure">Azure Synapse</span>
+            <span class="skill-tag skill-tag--azure">Microsoft Fabric</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title"><span class="cat-icon">🔄</span> ETL &amp; Pipelines</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">SSIS</span>
+            <span class="skill-tag">Azure Data Factory</span>
+            <span class="skill-tag">Data Pipelines</span>
+            <span class="skill-tag">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title"><span class="cat-icon">🗄️</span> Databases</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">SQL Server</span>
+            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">NoSQL</span>
+            <span class="skill-tag">Azure SQL DB</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title"><span class="cat-icon">📊</span> BI &amp; Visualization</h3>
+          <div class="skill-tags">
+            <span class="skill-tag skill-tag--bi">Power BI</span>
+            <span class="skill-tag skill-tag--bi">Tableau</span>
+            <span class="skill-tag skill-tag--bi">DAX</span>
+            <span class="skill-tag skill-tag--bi">Power Query</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title"><span class="cat-icon">🤖</span> Machine Learning</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">CNNs</span>
+            <span class="skill-tag">ANNs</span>
+            <span class="skill-tag">NLP</span>
+            <span class="skill-tag">Similarity Metrics</span>
+            <span class="skill-tag">scikit-learn</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title"><span class="cat-icon">🏗️</span> Data Engineering</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Data Modeling</span>
+            <span class="skill-tag">Data Governance</span>
+            <span class="skill-tag">Data Quality</span>
+            <span class="skill-tag">Star Schema</span>
+            <span class="skill-tag">Medallion Architecture</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Experience</h2>
+      <div class="timeline">
+
+        <div class="timeline-item reveal" data-index="0">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header" onclick="toggleTimeline(this)">
+              <div class="timeline-meta">
+                <span class="timeline-company">Energy Innovations / FDM Group @ ASU</span>
+                <span class="timeline-date">Dec 2025 – Present</span>
+              </div>
+              <h3 class="timeline-role">Data Engineer Intern</h3>
+              <span class="timeline-toggle-icon">▼</span>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Architecting end-to-end energy consumption data pipelines using Azure Data Factory and Databricks with Medallion architecture (Bronze/Silver/Gold layers).</li>
+                <li>Building Power BI dashboards for real-time energy monitoring across ASU campuses, enabling data-driven sustainability decisions.</li>
+                <li>Implementing Delta Lake tables and optimizing Spark jobs for large-scale sensor data processing.</li>
+                <li>Collaborating with stakeholders to define KPIs and translate business requirements into scalable data models.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span>Azure Data Factory</span><span>Databricks</span><span>PySpark</span><span>Power BI</span><span>Delta Lake</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" data-index="1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header" onclick="toggleTimeline(this)">
+              <div class="timeline-meta">
+                <span class="timeline-company">Arizona State University</span>
+                <span class="timeline-date">Jul 2025 – Dec 2025</span>
+              </div>
+              <h3 class="timeline-role">Teaching Assistant — Business Data Visualization</h3>
+              <span class="timeline-toggle-icon">▼</span>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Supported 80+ students in mastering Tableau, Power BI, and data storytelling principles for the MBA-level Business Data Visualization course.</li>
+                <li>Designed hands-on lab exercises and graded assignments covering dashboard design, chart selection, and narrative visualization.</li>
+                <li>Held weekly office hours to provide personalized guidance on data visualization projects.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span>Tableau</span><span>Power BI</span><span>Data Visualization</span><span>Teaching</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" data-index="2">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header" onclick="toggleTimeline(this)">
+              <div class="timeline-meta">
+                <span class="timeline-company">Exusia Inc. — Hyderabad, India</span>
+                <span class="timeline-date">Apr 2023 – Jan 2025</span>
+              </div>
+              <h3 class="timeline-role">Data Engineer Consultant</h3>
+              <span class="timeline-toggle-icon">▼</span>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Led design and implementation of Azure-based data platforms for Fortune 500 clients, migrating on-prem SQL Server workloads to Azure Data Lake Gen2 and Azure Synapse Analytics.</li>
+                <li>Built complex ADF pipelines with 100+ activities for multi-source data ingestion (REST APIs, flat files, SAP), reducing data latency by 60%.</li>
+                <li>Engineered PySpark transformation logic on Databricks for large-scale data cleansing and aggregation serving BI reporting layers.</li>
+                <li>Implemented data governance frameworks, data lineage tracking, and DQ rule engines to ensure regulatory compliance.</li>
+                <li>Mentored junior engineers and conducted code reviews; contributed to delivery of 3 major client engagements.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span>Azure</span><span>Databricks</span><span>PySpark</span><span>ADF</span><span>Data Governance</span><span>Synapse</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" data-index="3">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header" onclick="toggleTimeline(this)">
+              <div class="timeline-meta">
+                <span class="timeline-company">Accenture — Hyderabad, India</span>
+                <span class="timeline-date">Jul 2021 – Apr 2023</span>
+              </div>
+              <h3 class="timeline-role">Data Engineer Analyst</h3>
+              <span class="timeline-toggle-icon">▼</span>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Designed and maintained enterprise-grade ETL pipelines using SSIS and Azure Data Factory for a global banking client, processing 10M+ records daily.</li>
+                <li>Developed complex T-SQL stored procedures, views, and triggers on SQL Server 2019 for data transformation and reporting.</li>
+                <li>Built Power BI reports and dashboards consumed by 200+ business users, improving operational visibility across departments.</li>
+                <li>Participated in data modeling workshops, designing star schema data warehouses aligned with business requirements.</li>
+                <li>Automated data quality checks using Python scripts, reducing manual QA effort by 40%.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span>SSIS</span><span>ADF</span><span>SQL Server</span><span>Power BI</span><span>T-SQL</span><span>Python</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" data-index="4">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header" onclick="toggleTimeline(this)">
+              <div class="timeline-meta">
+                <span class="timeline-company">MAQ Software — Hyderabad, India</span>
+                <span class="timeline-date">Jul 2020 – Jul 2021</span>
+              </div>
+              <h3 class="timeline-role">Software Engineer</h3>
+              <span class="timeline-toggle-icon">▼</span>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Developed custom Power BI visuals using TypeScript and D3.js for enterprise clients, extending native BI capabilities.</li>
+                <li>Built SQL Server stored procedures and SSIS packages for data migration and transformation projects.</li>
+                <li>Collaborated with cross-functional teams to deliver data solutions aligned with client specifications and timelines.</li>
+                <li>Conducted performance tuning on SQL queries and Power BI reports, improving load times by 35%.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span>Power BI</span><span>TypeScript</span><span>D3.js</span><span>SSIS</span><span>SQL Server</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" data-index="5">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header" onclick="toggleTimeline(this)">
+              <div class="timeline-meta">
+                <span class="timeline-company">MAQ Software — Hyderabad, India</span>
+                <span class="timeline-date">Jan 2020 – Jul 2020</span>
+              </div>
+              <h3 class="timeline-role">Software Engineering Intern</h3>
+              <span class="timeline-toggle-icon">▼</span>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Assisted in development of Power BI custom visuals and SQL-based reporting solutions.</li>
+                <li>Learned enterprise BI best practices, T-SQL development, and data warehousing fundamentals.</li>
+                <li>Contributed to internal tooling and documentation for the BI development team.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span>Power BI</span><span>SQL</span><span>T-SQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal">Projects &amp; Research</h2>
+      <div class="projects-grid">
+
+        <div class="project-card reveal" onclick="openModal('modal-nbl')">
+          <div class="project-card-inner">
+            <div class="project-tags-top">
+              <span class="ptag ptag--research">Research</span>
+              <span class="ptag ptag--nlp">NLP</span>
+            </div>
+            <h3>News Background Linking</h3>
+            <p>Published research on linking news articles to relevant background documents using Jensen-Shannon Divergence and Cosine Similarity metrics.</p>
+            <div class="project-footer">
+              <span class="project-pub">📄 Springer AISC Vol. 1276</span>
+              <div class="project-links">
+                <a href="https://github.com/pcs-2114" target="_blank" class="btn btn-xs btn-outline" onclick="event.stopPropagation()">GitHub</a>
+                <button class="btn btn-xs btn-primary">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" onclick="openModal('modal-hyper')">
+          <div class="project-card-inner">
+            <div class="project-tags-top">
+              <span class="ptag ptag--ml">ML</span>
+              <span class="ptag ptag--gis">Remote Sensing</span>
+            </div>
+            <h3>Hyperspectral Image Analysis</h3>
+            <p>Deep learning pipeline using CNNs for classifying hyperspectral satellite imagery — applied to land use and geographic information systems.</p>
+            <div class="project-footer">
+              <span class="project-pub">🛰️ GIS / Python</span>
+              <div class="project-links">
+                <a href="https://github.com/pcs-2114" target="_blank" class="btn btn-xs btn-outline" onclick="event.stopPropagation()">GitHub</a>
+                <button class="btn btn-xs btn-primary">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" onclick="openModal('modal-anomaly')">
+          <div class="project-card-inner">
+            <div class="project-tags-top">
+              <span class="ptag ptag--dl">Deep Learning</span>
+              <span class="ptag ptag--security">Cybersecurity</span>
+            </div>
+            <h3>Anomaly Detection with ANNs</h3>
+            <p>Artificial Neural Network-based system for detecting network anomalies and intrusion patterns in cybersecurity datasets.</p>
+            <div class="project-footer">
+              <span class="project-pub">🔒 Network Security</span>
+              <div class="project-links">
+                <a href="https://github.com/pcs-2114" target="_blank" class="btn btn-xs btn-outline" onclick="event.stopPropagation()">GitHub</a>
+                <button class="btn btn-xs btn-primary">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" onclick="openModal('modal-energy')">
+          <div class="project-card-inner">
+            <div class="project-tags-top">
+              <span class="ptag ptag--de">Data Engineering</span>
+              <span class="ptag ptag--azure-tag">Azure</span>
+            </div>
+            <h3>Energy Consumption Dashboard</h3>
+            <p>Real-time energy monitoring platform for ASU campuses — end-to-end Azure pipeline with Medallion architecture and Power BI reporting.</p>
+            <div class="project-footer">
+              <span class="project-pub">⚡ Current Internship</span>
+              <div class="project-links">
+                <a href="https://github.com/pcs-2114" target="_blank" class="btn btn-xs btn-outline" onclick="event.stopPropagation()">GitHub</a>
+                <button class="btn btn-xs btn-primary">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" onclick="openModal('modal-iiit')">
+          <div class="project-card-inner">
+            <div class="project-tags-top">
+              <span class="ptag ptag--web">Web Dev</span>
+            </div>
+            <h3>IIIT Kalyani — Institute Website</h3>
+            <p>Designed and developed the official website for IIIT Kalyani using HTML, CSS, and Bootstrap — serving thousands of students and faculty.</p>
+            <div class="project-footer">
+              <span class="project-pub">🌐 Bootstrap / HTML / CSS</span>
+              <div class="project-links">
+                <a href="https://github.com/pcs-2114" target="_blank" class="btn btn-xs btn-outline" onclick="event.stopPropagation()">GitHub</a>
+                <button class="btn btn-xs btn-primary">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATIONS ===== -->
+  <section id="certifications" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Certifications</h2>
+      <div class="certs-grid">
+
+        <div class="cert-card reveal cert-featured">
+          <div class="cert-badge-icon">🏆</div>
+          <div class="cert-info">
+            <h4>Microsoft Fabric Data Engineer Associate</h4>
+            <span class="cert-date">Mar 2026</span>
+          </div>
+          <div class="cert-logo">Microsoft</div>
+        </div>
+
+        <div class="cert-card reveal">
+          <div class="cert-badge-icon">📊</div>
+          <div class="cert-info">
+            <h4>DP-500: Enterprise Scale Analytics</h4>
+            <span class="cert-date">Jan 2024</span>
+          </div>
+          <div class="cert-logo">Microsoft</div>
+        </div>
+
+        <div class="cert-card reveal">
+          <div class="cert-badge-icon">☁️</div>
+          <div class="cert-info">
+            <h4>DP-900: Azure Data Fundamentals</h4>
+            <span class="cert-date">Dec 2023</span>
+          </div>
+          <div class="cert-logo">Microsoft</div>
+        </div>
+
+        <div class="cert-card reveal">
+          <div class="cert-badge-icon">☁️</div>
+          <div class="cert-info">
+            <h4>AZ-900: Azure Fundamentals</h4>
+            <span class="cert-date">Dec 2023</span>
+          </div>
+          <div class="cert-logo">Microsoft</div>
+        </div>
+
+        <div class="cert-card reveal">
+          <div class="cert-badge-icon">⚡</div>
+          <div class="cert-info">
+            <h4>PL-900: Power Platform Fundamentals</h4>
+            <span class="cert-date">Jan 2021</span>
+          </div>
+          <div class="cert-logo">Microsoft</div>
+        </div>
+
+        <div class="cert-card reveal">
+          <div class="cert-badge-icon">📈</div>
+          <div class="cert-info">
+            <h4>DA-100: Analyzing Data with Power BI</h4>
+            <span class="cert-date">Sep 2020</span>
+          </div>
+          <div class="cert-logo">Microsoft</div>
+        </div>
+
+        <div class="cert-card reveal">
+          <div class="cert-badge-icon">🗄️</div>
+          <div class="cert-info">
+            <h4>70-761: Querying with Transact-SQL</h4>
+            <span class="cert-date">Feb 2020</span>
+          </div>
+          <div class="cert-logo">Microsoft</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal">Get In Touch</h2>
+      <p class="section-subtitle reveal">Whether you want to schedule a call, discuss a project, or just say hello — I'd love to hear from you.</p>
+
+      <div class="contact-grid">
+
+        <!-- Schedule -->
+        <div class="contact-card reveal">
+          <div class="contact-card-icon">📅</div>
+          <h3>Schedule a Meeting</h3>
+          <p>Book a 30-minute call to discuss opportunities, projects, or just connect.</p>
+          <form id="scheduleForm" class="contact-form">
+            <div class="form-group">
+              <label for="sch-name">Your Name</label>
+              <input type="text" id="sch-name" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="sch-email">Email</label>
+              <input type="email" id="sch-email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="sch-topic">Topic</label>
+              <input type="text" id="sch-topic" placeholder="Data Engineering opportunity / collaboration" required />
+            </div>
+            <div class="form-group">
+              <label for="sch-time">Preferred Time</label>
+              <input type="text" id="sch-time" placeholder="e.g., Weekdays after 2pm MST" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">📧 Send Meeting Request</button>
+          </form>
+        </div>
+
+        <!-- Collaborate -->
+        <div class="contact-card reveal">
+          <div class="contact-card-icon">🤝</div>
+          <h3>Project Collaboration</h3>
+          <p>Have an interesting data or ML project? Let's build something great together.</p>
+          <form id="collaborateForm" class="contact-form">
+            <div class="form-group">
+              <label for="col-name">Your Name</label>
+              <input type="text" id="col-name" placeholder="John Smith" required />
+            </div>
+            <div class="form-group">
+              <label for="col-email">Email</label>
+              <input type="email" id="col-email" placeholder="john@startup.io" required />
+            </div>
+            <div class="form-group">
+              <label for="col-msg">Message</label>
+              <textarea id="col-msg" rows="5" placeholder="Tell me about your project idea..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">🚀 Let's Collaborate</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Social Links -->
+      <div class="social-links reveal">
+        <a href="https://linkedin.com/in/pavulurishekhar2114" target="_blank" class="social-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/pcs-2114" target="_blank" class="social-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <div class="social-link email-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          <a href="mailto:pchandrashekhar21@gmail.com">pchandrashekhar21@gmail.com</a>
+          <button class="copy-btn" onclick="copyEmail()" title="Copy email">📋</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">CSP</span>
+          <p>Data Engineer & Data Science Student</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://linkedin.com/in/pavulurishekhar2114" target="_blank">LinkedIn</a></li>
+            <li><a href="https://github.com/pcs-2114" target="_blank">GitHub</a></li>
+            <li><a href="mailto:pchandrashekhar21@gmail.com">Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Built by <span class="accent">Chandra Shekhar Pavuluri</span> &copy; 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== PROJECT MODALS ===== -->
+  <div class="modal-overlay" id="modal-nbl" onclick="closeModal(event, 'modal-nbl')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal(null, 'modal-nbl')">✕</button>
+      <div class="modal-tags"><span class="ptag ptag--research">Research</span><span class="ptag ptag--nlp">NLP</span></div>
+      <h3>News Background Linking</h3>
+      <p class="modal-pub">📄 Published: Springer AISC Vol. 1276</p>
+      <p>This research addresses the challenge of automatically linking news articles to relevant background documents that provide context and history. Given a foreground news article, the system retrieves the most contextually relevant background document from a corpus.</p>
+      <h4>Approach</h4>
+      <ul>
+        <li><strong>Jensen-Shannon Divergence</strong> for measuring distributional similarity between article and background document word distributions.</li>
+        <li><strong>Cosine Similarity</strong> on TF-IDF vectors for capturing lexical relevance.</li>
+        <li>Ensemble ranking combining multiple similarity scores to improve retrieval accuracy.</li>
+        <li>Evaluated on TREC 2020 News Track dataset.</li>
+      </ul>
+      <h4>Key Results</h4>
+      <ul>
+        <li>Achieved competitive NDCG scores on the benchmark dataset.</li>
+        <li>Demonstrated that hybrid similarity metrics outperform single-metric approaches.</li>
+      </ul>
+      <a href="https://github.com/pcs-2114" target="_blank" class="btn btn-primary">View on GitHub</a>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-hyper" onclick="closeModal(event, 'modal-hyper')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal(null, 'modal-hyper')">✕</button>
+      <div class="modal-tags"><span class="ptag ptag--ml">ML</span><span class="ptag ptag--gis">Remote Sensing</span></div>
+      <h3>Hyperspectral Image Analysis</h3>
+      <p>A deep learning pipeline for semantic classification of hyperspectral satellite imagery, enabling detailed land-use mapping beyond what RGB imaging can provide.</p>
+      <h4>Technologies</h4>
+      <ul>
+        <li><strong>CNNs</strong> — 1D, 2D, and 3D convolutional architectures for spectral-spatial feature extraction from hyperspectral data cubes.</li>
+        <li><strong>Python</strong> — NumPy, TensorFlow/Keras for model implementation.</li>
+        <li><strong>GIS Tools</strong> — GDAL/Rasterio for geospatial data preprocessing.</li>
+      </ul>
+      <h4>Applications</h4>
+      <ul>
+        <li>Agricultural monitoring and crop classification.</li>
+        <li>Urban vs. vegetation vs. water body segmentation.</li>
+        <li>Mineral and material identification from satellite data.</li>
+      </ul>
+      <a href="https://github.com/pcs-2114" target="_blank" class="btn btn-primary">View on GitHub</a>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-anomaly" onclick="closeModal(event, 'modal-anomaly')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal(null, 'modal-anomaly')">✕</button>
+      <div class="modal-tags"><span class="ptag ptag--dl">Deep Learning</span><span class="ptag ptag--security">Cybersecurity</span></div>
+      <h3>Anomaly Detection with ANNs</h3>
+      <p>A neural network-based intrusion detection system (IDS) that identifies anomalous network traffic patterns indicative of cyber attacks.</p>
+      <h4>Approach</h4>
+      <ul>
+        <li><strong>Artificial Neural Networks (ANNs)</strong> trained on labeled network flow data (NSL-KDD / CICIDS datasets).</li>
+        <li>Feature engineering from raw packet captures: flow duration, packet sizes, protocol flags.</li>
+        <li>Binary classification (normal vs. anomaly) and multi-class attack categorization (DoS, Probe, R2L, U2R).</li>
+      </ul>
+      <h4>Results</h4>
+      <ul>
+        <li>Achieved 97%+ accuracy on test sets.</li>
+        <li>Demonstrated superiority of deep models over traditional ML baselines (SVM, Decision Trees).</li>
+      </ul>
+      <a href="https://github.com/pcs-2114" target="_blank" class="btn btn-primary">View on GitHub</a>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-energy" onclick="closeModal(event, 'modal-energy')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal(null, 'modal-energy')">✕</button>
+      <div class="modal-tags"><span class="ptag ptag--de">Data Engineering</span><span class="ptag ptag--azure-tag">Azure</span></div>
+      <h3>Energy Consumption Dashboard</h3>
+      <p class="modal-pub">⚡ Active Project — Energy Innovations / FDM Group @ ASU</p>
+      <p>An end-to-end Azure data platform for monitoring and optimizing energy consumption across Arizona State University's campuses.</p>
+      <h4>Architecture</h4>
+      <ul>
+        <li><strong>Medallion Architecture</strong> on Azure Data Lake Gen2: Bronze (raw sensor data) → Silver (cleansed) → Gold (aggregated KPIs).</li>
+        <li><strong>Azure Data Factory</strong> for orchestrating ingestion from IoT sensors and utility APIs.</li>
+        <li><strong>Databricks + PySpark</strong> for large-scale transformation and anomaly flagging.</li>
+        <li><strong>Power BI</strong> dashboards with real-time DirectQuery for sustainability reporting.</li>
+      </ul>
+      <h4>Impact</h4>
+      <ul>
+        <li>Enables data-driven sustainability decisions for ASU facilities management.</li>
+        <li>Processes millions of sensor readings per day with sub-minute latency.</li>
+      </ul>
+      <a href="https://github.com/pcs-2114" target="_blank" class="btn btn-primary">View on GitHub</a>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-iiit" onclick="closeModal(event, 'modal-iiit')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal(null, 'modal-iiit')">✕</button>
+      <div class="modal-tags"><span class="ptag ptag--web">Web Dev</span></div>
+      <h3>IIIT Kalyani — Institute Website</h3>
+      <p>Official website for the Indian Institute of Information Technology, Kalyani — built to serve thousands of students, faculty, and prospective applicants.</p>
+      <h4>Technologies</h4>
+      <ul>
+        <li><strong>HTML5 / CSS3</strong> — Semantic markup and custom styling.</li>
+        <li><strong>Bootstrap</strong> — Responsive grid layout and components.</li>
+        <li><strong>JavaScript</strong> — Dynamic content and interactive elements.</li>
+      </ul>
+      <h4>Features</h4>
+      <ul>
+        <li>Academic programs, faculty profiles, and research publications directory.</li>
+        <li>Student portal links, admissions information, and campus news feed.</li>
+        <li>Fully responsive design across mobile, tablet, and desktop.</li>
+      </ul>
+      <a href="https://github.com/pcs-2114" target="_blank" class="btn btn-primary">View on GitHub</a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>
