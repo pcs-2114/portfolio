@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 274" fill="none">
+ <defs>
+  <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse"><path d="M0 0L72 36M72 0L0 36" stroke="#99e5da" stroke-opacity=".16"/></pattern>
+  <g id="tier" stroke="#093f41" stroke-width="2" stroke-linejoin="round">
+   <path d="M-116 0v18L0 76l116-58V0" fill="currentColor"/>
+   <path d="M0 58v18l116-58V0" fill="#073635" fill-opacity=".23"/>
+   <path d="M-116 0 0-58 116 0 0 58Z" fill="currentColor"/>
+   <path d="M-116 0 0-58 116 0 0 58Z" fill="#fff" fill-opacity=".28"/>
+   <path d="M-58-29 58 29M0 58V-58M-58 29 58-29" stroke-opacity=".4"/>
+  </g>
+ </defs>
+ <rect width="480" height="274" fill="#0a494b"/><rect width="480" height="274" fill="url(#grid)"/>
+ <g stroke="#92d1c8" stroke-width="1.5"><path d="M0 18 112 74V122L240 186 390 111V76L480 31M0 226 78 187V147L170 101M480 242 401 202V170L318 128" stroke-dasharray="5 4"/><g fill="#f59455"><circle cx="112" cy="74" r="5"/><circle cx="390" cy="111" r="5"/><circle cx="78" cy="187" r="5"/><circle cx="401" cy="202" r="5"/></g></g>
+ <use href="#tier" x="240" y="176" color="#ef8850"/><use href="#tier" x="240" y="130" color="#59bcae"/><use href="#tier" x="240" y="84" color="#e7e6cc"/>
+ <path d="M167 82l73-36 73 36-73 37z" fill="#175f61"/>
+ <path d="M196 87l23-11 21 10 38-19 10 5-48 24-21-10-13 6" stroke="#f5bc7b" stroke-width="4"/>
+</svg>

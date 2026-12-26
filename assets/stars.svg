@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="fade">
+   <stop stop-color="#071323"/><stop offset=".35" stop-color="#071323" stop-opacity=".9"/>
+   <stop offset=".66" stop-color="#081934" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="stars" width="337" height="228" patternUnits="userSpaceOnUse" fill="#fff">
+   <circle cx="13" cy="71" r=".9"/><circle cx="72" cy="18" r="1"/><circle cx="35" cy="117" r="1.35"/>
+   <circle cx="209" cy="39" r="1.15"/><circle cx="309" cy="141" r=".8"/><circle cx="180" cy="203" r="1.1"/>
+   <circle cx="191" cy="96" r=".8"/><circle cx="122" cy="73" r="1.25"/><circle cx="257" cy="203" r="1.45"/>
+   <path d="M287 55h2m-155 80h1m-38 57h2m165-71h1M12 197h2M160 52h1m165 110h1M87 120h1m126 25h2" stroke="#fff"/>
+  </pattern>
+  <path id="glint" d="M0-10 1.5-1.5 8 0 1.5 1.5 0 10-1.5 1.5-8 0-1.5-1.5Z"/>
+ </defs>
+ <path fill="url(#stars)" opacity=".65" d="M0 0h1440v700H0Z"/>
+ <path fill="url(#fade)" d="M0 0h1440v700H0Z"/>
+ <g fill="#fff"><use href="#glint" transform="translate(925 116)"/><use href="#glint" transform="translate(834 238) scale(.65)"/><use href="#glint" transform="translate(1184 62) scale(.5)"/><use href="#glint" transform="translate(1330 353) scale(1.2)"/><use href="#glint" transform="translate(1005 448) scale(.75)"/></g>
+</svg>

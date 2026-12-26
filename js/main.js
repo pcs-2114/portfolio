@@ -1,246 +1,182 @@
-/* ============================
-   main.js — Nav, Animations, Modals, Particles, Forms
-   ============================ */
-
-// ─── Navbar ───────────────────────────────────────────────
-const navbar   = document.getElementById('navbar');
-const navLinks = document.querySelectorAll('.nav-link');
-const sections = document.querySelectorAll('section[id]');
-
-window.addEventListener('scroll', () => {
-  // Scrolled shadow
-  navbar.classList.toggle('scrolled', window.scrollY > 20);
-
-  // Active link highlighting
-  let current = '';
-  sections.forEach(sec => {
-    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
-  });
-  navLinks.forEach(link => {
-    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-  });
-}, { passive: true });
-
-// Mobile toggle
-document.getElementById('navToggle').addEventListener('click', () => {
-  document.getElementById('navLinks').classList.toggle('open');
+const menu = document.querySelector('button.menu');
+const header = document.querySelector('header');
+const setMenu = open => menu.setAttribute('aria-expanded', String(open));
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+header.addEventListener('focusout', event => {
+  if (!header.contains(event.relatedTarget) && event.relatedTarget) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
 });
 
-// Close mobile nav on link click
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', () => {
-    document.getElementById('navLinks').classList.remove('open');
+const skyControl = document.querySelector('.sky-motion');
+if (skyControl) {
+  const hero = document.getElementById('about');
+  skyControl.hidden = false;
+  skyControl.title = skyControl.getAttribute('aria-label');
+  skyControl.addEventListener('click', () => {
+    const paused = hero.classList.toggle('paused');
+    skyControl.title = paused ? 'Resume snowfall and aurora' : 'Pause snowfall and aurora';
+    skyControl.setAttribute('aria-label', skyControl.title);
   });
-});
 
-// ─── Intersection Observer — Reveal ───────────────────────
-const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      // Stagger items within a grid
-      const siblings = entry.target.parentElement.querySelectorAll('.reveal');
-      let delay = 0;
-      siblings.forEach((sib, idx) => { if (sib === entry.target) delay = idx * 80; });
-      setTimeout(() => entry.target.classList.add('visible'), delay);
-      revealObs.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-// ─── Timeline expand/collapse ──────────────────────────────
-function toggleTimeline(header) {
-  const card = header.closest('.timeline-card');
-  const isOpen = card.classList.contains('open');
-
-  // Close all
-  document.querySelectorAll('.timeline-card.open').forEach(c => c.classList.remove('open'));
-
-  // Open clicked if it was closed
-  if (!isOpen) card.classList.add('open');
-}
-
-// Auto-open first timeline item
-window.addEventListener('load', () => {
-  const first = document.querySelector('.timeline-card');
-  if (first) first.classList.add('open');
-});
-
-// ─── Project Modals ────────────────────────────────────────
-function openModal(id) {
-  const modal = document.getElementById(id);
-  if (!modal) return;
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal(event, id) {
-  // If called from overlay click, only close if target is the overlay itself
-  if (event && event.target !== event.currentTarget) return;
-  const modal = document.getElementById(id);
-  if (!modal) return;
-  modal.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-// Close modal on Escape
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.modal-overlay.open').forEach(m => {
-      m.classList.remove('open');
-      document.body.style.overflow = '';
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      hero.classList.toggle('offscreen', !entry.isIntersecting);
     });
+    observer.observe(hero);
   }
-});
-
-// ─── Contact Forms → mailto ────────────────────────────────
-document.getElementById('scheduleForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name  = document.getElementById('sch-name').value.trim();
-  const email = document.getElementById('sch-email').value.trim();
-  const topic = document.getElementById('sch-topic').value.trim();
-  const time  = document.getElementById('sch-time').value.trim();
-
-  const subject = encodeURIComponent(`Meeting Request from ${name}`);
-  const body = encodeURIComponent(
-    `Hi Chandra,\n\nI'd like to schedule a meeting with you.\n\nName: ${name}\nEmail: ${email}\nTopic: ${topic}\nPreferred Time: ${time || 'Flexible'}\n\nLooking forward to connecting!\n\n${name}`
-  );
-  window.open(`mailto:pchandrashekhar21@gmail.com?subject=${subject}&body=${body}`, '_blank');
-  showFormSuccess('scheduleForm', 'Meeting request sent! Check your email client.');
-});
-
-document.getElementById('collaborateForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name    = document.getElementById('col-name').value.trim();
-  const email   = document.getElementById('col-email').value.trim();
-  const message = document.getElementById('col-msg').value.trim();
-
-  const subject = encodeURIComponent(`Project Collaboration – ${name}`);
-  const body = encodeURIComponent(
-    `Hi Chandra,\n\nI'm reaching out about a potential collaboration.\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\nBest,\n${name}`
-  );
-  window.open(`mailto:pchandrashekhar21@gmail.com?subject=${subject}&body=${body}`, '_blank');
-  showFormSuccess('collaborateForm', 'Opening your email client...');
-});
-
-function showFormSuccess(formId, msg) {
-  const form = document.getElementById(formId);
-  const existing = form.querySelector('.form-success');
-  if (existing) existing.remove();
-  const el = document.createElement('p');
-  el.className = 'form-success';
-  el.style.cssText = 'color:#64FFDA;font-size:0.85rem;padding:10px;background:rgba(100,255,218,0.08);border-radius:8px;border:1px solid rgba(100,255,218,0.2);margin-top:8px;';
-  el.textContent = '✓ ' + msg;
-  form.appendChild(el);
-  setTimeout(() => el.remove(), 5000);
 }
 
-// ─── Copy Email ────────────────────────────────────────────
-function copyEmail() {
-  const email = 'pchandrashekhar21@gmail.com';
-  navigator.clipboard.writeText(email).then(() => {
-    const btn = document.querySelector('.copy-btn');
-    const orig = btn.textContent;
-    btn.textContent = '✓';
-    btn.style.color = 'var(--accent)';
-    setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 2000);
-  }).catch(() => {
-    // Fallback
-    const ta = document.createElement('textarea');
-    ta.value = email;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
+// Keep panels in the document so switching demos preserves their controls.
+for (const group of document.querySelectorAll('[data-switcher]')) {
+  const controls = group.querySelector('[role="group"]');
+  const buttons = controls.querySelectorAll('button');
+  function select(id) {
+    for (const button of buttons) {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      panel.hidden = panel.id !== id;
+      button.setAttribute('aria-pressed', String(!panel.hidden));
+    }
+  }
+  buttons.forEach(button => {
+    button.addEventListener('click', () => select(button.getAttribute('aria-controls')));
   });
+  select(group.dataset.switcher);
+  controls.hidden = false;
 }
 
-// ─── Particle Canvas ───────────────────────────────────────
-(function initParticles() {
-  const canvas = document.getElementById('particleCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+const tickets = document.getElementById('tickets');
+if (tickets) {
+  const check = tickets.querySelector('#check-ids');
+  const add = tickets.querySelector('#duplicate');
+  const reset = tickets.querySelector('#reset');
+  const flow = tickets.querySelector('.flow');
+  const status = tickets.querySelector('.ticket-status');
+  const initial = ['T1','T2','T3','T4','T5','T6','T7','T8'];
+  let rows = initial.slice();
+  let checking = false;
 
-  let W, H, particles = [];
-
-  function resize() {
-    W = canvas.width  = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
+  function countTickets() {
+    const unique = new Set(rows).size;
+    const total = checking ? unique : rows.length;
+    const removed = rows.length - total;
+    const copies = rows.length - unique;
+    const counts = [rows.length, removed, total];
+    flow.querySelectorAll('strong').forEach((value, index) => {
+      value.textContent = counts[index];
+    });
+    const reason = !copies ? 'All ticket IDs are unique.'
+      : checking ? 'Repeated IDs filtered out.'
+      : 'Ticket T3 appears ' + (copies + 1) + ' times. Overcount by ' + copies + '.';
+    status.textContent = total + ' tickets reported. ' + reason;
+    status.classList.toggle('warning', total !== unique);
+    check.setAttribute('aria-checked', String(checking));
+    reset.disabled = !copies && !checking;
   }
 
-  class Particle {
-    constructor() { this.reset(); }
-    reset() {
-      this.x  = Math.random() * W;
-      this.y  = Math.random() * H;
-      this.r  = Math.random() * 1.8 + 0.3;
-      this.vx = (Math.random() - 0.5) * 0.3;
-      this.vy = (Math.random() - 0.5) * 0.3;
-      this.alpha = Math.random() * 0.5 + 0.1;
-    }
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(100, 255, 218, ${this.alpha})`;
-      ctx.fill();
-    }
-  }
-
-  function initParticleArray() {
-    const count = Math.min(Math.floor((W * H) / 12000), 90);
-    particles = Array.from({ length: count }, () => new Particle());
-  }
-
-  function drawLines() {
-    const maxDist = 130;
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < maxDist) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(100, 255, 218, ${0.06 * (1 - dist / maxDist)})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
-        }
-      }
+  function run() {
+    countTickets();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      flow.querySelectorAll('i b').forEach((dot,index) => {
+        dot.getAnimations().forEach(animation => animation.cancel());
+        dot.animate([{left:'0%',opacity:0},{opacity:1,offset:.3},{left:'100%',opacity:0}],
+          {duration:550, delay:index * 430});
+      });
     }
   }
+  check.onclick = () => { checking = !checking; run(); };
+  add.onclick = () => { rows.push('T3'); run(); };
+  reset.onclick = () => { rows = initial.slice(); checking = false; countTickets(); };
+  countTickets();
+}
 
-  function loop() {
-    ctx.clearRect(0, 0, W, H);
-    particles.forEach(p => { p.update(); p.draw(); });
-    drawLines();
-    requestAnimationFrame(loop);
+// These small examples operate entirely on illustrative inputs.
+const apps = document.querySelector('#apps');
+if (apps) {
+  const listings = {
+    Games: [[0, 4.2], [0, 4.7], [1, 4.1], [0, 3.8], [1, 4.8]],
+    Education: [[1, 4.9], [0, 4.1], [0, 3.6], [1, 3.9]],
+    Productivity: [[0, 4.6], [1, 4.3], [0, 3.7]]
+  };
+  const fields = apps.querySelector('form');
+  function countApps() {
+    const {price, rating} = fields.elements;
+    const counts = Object.entries(listings).map(([genre, rows]) => {
+      const count = rows.filter(([paid, stars]) =>
+        (!price.selectedIndex || price.selectedIndex === paid + 1) && stars > Number(rating.value)
+      ).length;
+      return `<div class="data-row"><strong>${genre}</strong><meter min="0" max="5" value="${count}" aria-label="${genre}"></meter>${count}</div>`;
+    });
+    document.getElementById('app-counts').innerHTML = counts.join('');
   }
+  fields.addEventListener('change', countApps);
+  countApps();
+}
 
-  resize();
-  initParticleArray();
-  loop();
+const scanner = document.querySelector('#scanner');
+if (scanner) {
+  const jobs = [
+    ['Canyon Labs', ['Python','Azure','SQL']],
+    ['Mesa Studio', ['AWS','Python']],
+    ['Juniper Data', ['SQL','AWS']]
+  ];
+  function rankJobs() {
+    const keys = [...scanner.querySelectorAll('input:checked')].map(input => input.value);
+    const results = document.getElementById('matches');
+    if (!keys.length) {
+      results.textContent = 'Select one or more skills to compare the listings.';
+      return;
+    }
+    const ranked = jobs.map(([name, skills]) => {
+      const hits = keys.filter(key => skills.includes(key));
+      return {name, skills, score: 75 + 25 * hits.length / keys.length};
+    }).sort((a,b) => b.score - a.score);
+    results.innerHTML = ranked.map(({name, skills, score}) =>
+      `<div class="data-row"><div><strong>${name}</strong><br>${skills.join(' · ')}</div><strong>${+score.toFixed(1)} / 100</strong></div>`
+    ).join('');
+  }
+  scanner.addEventListener('change', rankJobs);
+  rankJobs();
+}
 
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { resize(); initParticleArray(); }, 200);
-  }, { passive: true });
-})();
+const agents = document.querySelector('#agents');
+if (agents) {
+  const steps = [
+    ['Architecture', 'The validator should use the standard library and give callers a predictable error code for each invalid address.'],
+    ['Planning', 'Ticket T-1 asks for a single module to handle empty input, missing @ signs and other malformed addresses.'],
+    ['Testing', 'The QA fixture supplies test cases, including empty strings and strings containing only spaces.'],
+    ['Development', 'The developer fixture supplies the validator, including a length limit of 254 characters.'],
+    ['Code review', 'The review approves the implementation and notes that the length check takes priority over the missing @ check.'],
+    ['License review', 'The final fixture reports no third-party dependencies. This is where the example ends.']
+  ];
+  let index = 0;
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  function renderStep() {
+    const [stage, description] = steps[index];
+    agents.querySelector('.step').innerHTML = `<strong>${index+1} / ${steps.length} · ${stage}</strong><p>${description}</p>`;
+    previous.disabled = index === 0;
+    next.textContent = index === steps.length - 1 ? 'Replay' : 'Next step';
+  }
+  next.onclick = () => { index = (index + 1) % steps.length; renderStep(); };
+  previous.onclick = () => { index--; renderStep(); };
+  renderStep();
+}
 
-// ─── Smooth scroll offset (account for sticky nav) ────────
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    const offset = target.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top: offset, behavior: 'smooth' });
-  });
-});
+const pause = document.querySelector('#pause');
+if (pause) {
+  function listen() {
+    const seconds = Number(pause.value);
+    const state = seconds >= 1.2 ? 'Recording ends' : 'Still listening';
+    document.querySelector('output').value = `${seconds.toFixed(1)} s · ${state}`;
+  }
+  pause.addEventListener('input', listen);
+  listen();
+}
